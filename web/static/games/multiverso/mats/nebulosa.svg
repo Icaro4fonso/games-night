@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+	<defs>
+		<radialGradient id="g" cx="0.5" cy="0.4" r="0.8">
+			<stop offset="0" stop-color="#3a1a7a" />
+			<stop offset="0.6" stop-color="#1c0e46" />
+			<stop offset="1" stop-color="#0a0620" />
+		</radialGradient>
+		<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+			<path d="M40 0H0V40" fill="none" stroke="#3fe6ff" stroke-opacity="0.12" stroke-width="1" />
+		</pattern>
+	</defs>
+	<rect width="400" height="300" fill="url(#g)" />
+	<rect width="400" height="300" fill="url(#grid)" />
+	<circle cx="320" cy="60" r="38" fill="#7a3cff" opacity="0.35" />
+	<ellipse cx="320" cy="62" rx="64" ry="9" fill="none" stroke="#ffd24a" stroke-opacity="0.35" stroke-width="2" transform="rotate(-14 320 62)" />
+	<g fill="#fff" opacity="0.7">
+		<circle cx="30" cy="40" r="1.2" /><circle cx="90" cy="110" r="1" /><circle cx="150" cy="30" r="1.4" /><circle cx="210" cy="90" r="1" />
+		<circle cx="260" cy="200" r="1.2" /><circle cx="60" cy="230" r="1.4" /><circle cx="180" cy="250" r="1" /><circle cx="360" cy="180" r="1.2" />
+		<circle cx="120" cy="170" r="1" /><circle cx="300" cy="270" r="1.4" /><circle cx="20" cy="150" r="1" /><circle cx="230" cy="20" r="1.2" />
+	</g>
+</svg>
