@@ -163,10 +163,13 @@ type Event struct {
 
 // State is a whole match, hidden cards included. It never leaves the server as is.
 type State struct {
-	Players []Player  `json:"players"`
-	Phase   string    `json:"phase"`
-	Turn    int       `json:"turn"` // index of the player whose turn it is
-	Round   int       `json:"round"`
+	Players []Player `json:"players"`
+	Phase   string   `json:"phase"`
+	Turn    int      `json:"turn"` // index of the player whose turn it is
+	Round   int      `json:"round"`
+	// Opener is who played first: a round begins with their turn, or with the next player still
+	// in the match when they are out.
+	Opener  int       `json:"opener"`
 	Crown   int       `json:"crown"` // the player with the crown in an arena, or -1
 	Slots   int       `json:"slots"`
 	Support int       `json:"support"`
@@ -462,6 +465,7 @@ func (g *game) start() {
 	}
 	s.Phase = PhasePlay
 	s.Turn = g.env.Rng.IntN(n)
+	s.Opener = s.Turn
 	s.Crown = -1
 	for i := range s.Players {
 		if i != s.Turn && !s.Quick {
@@ -512,13 +516,14 @@ func (g *game) prevAlive(from int) int {
 	return from
 }
 
-func (g *game) firstAlive() int {
-	for i, p := range g.s.Players {
-		if p.Alive {
+func (g *game) roundLeader() int {
+	n := len(g.s.Players)
+	for k := 0; k < n; k++ {
+		if i := (g.s.Opener + k) % n; g.s.Players[i].Alive {
 			return i
 		}
 	}
-	return 0
+	return g.s.Opener
 }
 
 // beginTurn gives energy, wakes the creatures and draws a card.
@@ -531,7 +536,7 @@ func (g *game) beginTurn(p int, first bool) {
 	if first {
 		pl.Plays = 1 // the player who moves first plays only one card on the first turn
 	}
-	if p == g.firstAlive() {
+	if p == g.roundLeader() {
 		s.Round++
 		g.updateCrown()
 	}
