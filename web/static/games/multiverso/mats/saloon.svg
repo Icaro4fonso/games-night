@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+	<defs>
+		<pattern id="w" width="60" height="300" patternUnits="userSpaceOnUse"><rect width="60" height="300" fill="#5a3418"/><rect x="0" width="2" height="300" fill="#2a160a" opacity="0.7"/><rect x="30" width="1" height="300" fill="#2a160a" opacity="0.35"/></pattern>
+		<radialGradient id="l" cx="0.5" cy="0.45" r="0.7"><stop offset="0" stop-color="#ffd27a" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient>
+	</defs>
+	<rect width="400" height="300" fill="url(#w)"/>
+	<g fill="#2a160a" opacity="0.4"><circle cx="40" cy="60" r="5"/><circle cx="220" cy="210" r="4"/><circle cx="340" cy="90" r="5"/></g>
+	<rect x="120" y="90" width="160" height="120" rx="60" fill="#1f5a3a" opacity="0.8"/>
+	<rect x="120" y="90" width="160" height="120" rx="60" fill="none" stroke="#7a4a22" stroke-width="6"/>
+	<g fill="#fff" opacity="0.85"><text x="168" y="160" font-size="38" font-family="serif">A</text><text x="214" y="160" font-size="38" font-family="serif" fill="#c8302a">K</text></g>
+	<rect width="400" height="300" fill="url(#l)"/>
+</svg>
