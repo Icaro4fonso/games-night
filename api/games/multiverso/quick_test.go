@@ -1,6 +1,9 @@
 package multiverso
 
-import "testing"
+import (
+	"math/rand/v2"
+	"testing"
+)
 
 func quickGame(t *testing.T, n int) *State {
 	t.Helper()
@@ -76,5 +79,43 @@ func TestQuickDraft(t *testing.T) {
 	}
 	if got := len(s.Players[0].Hand) + len(s.Players[0].Deck); got != 15 {
 		t.Fatalf("a drafted deck has %d cards", got)
+	}
+}
+
+func TestTheFirstRoundIsRoundOneWhoeverOpens(t *testing.T) {
+	opened := map[int]bool{}
+	for seed := uint64(1); seed <= 60 && len(opened) < 4; seed++ {
+		n := 2 + int(seed%3)
+		e := env()
+		e.Rng = rand.New(rand.NewPCG(seed, 9))
+		s, err := Setup(ids(n), Options{}, t0)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, id := range ids(n) {
+			act(t, s, id, Action{Type: "deck", Collection: "gatos"}, e)
+		}
+		if s.Phase != PhasePlay {
+			t.Fatalf("seed %d did not start", seed)
+		}
+		if s.Round != 1 {
+			t.Fatalf("seed %d, %d players, %d opens: the first turn shows round %d", seed, n, s.Turn, s.Round)
+		}
+		opened[s.Turn] = true
+		// the round only grows when the turn gets back to who opened
+		g := &game{s: s, env: e}
+		for i := 1; i < n; i++ {
+			g.endTurn()
+			if s.Round != 1 {
+				t.Fatalf("round %d before everybody played", s.Round)
+			}
+		}
+		g.endTurn()
+		if s.Round != 2 {
+			t.Fatalf("round %d after a whole lap", s.Round)
+		}
+	}
+	if len(opened) < 2 {
+		t.Fatal("the test never saw a match opened by somebody other than the first player")
 	}
 }
