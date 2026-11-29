@@ -570,7 +570,7 @@
 		lastHp = hps;
 	});
 
-	// Full-screen announcements between moments (shared with every game).
+	// The end of the match is announced full screen, like in the other games.
 	const announcer = new Announcer(() => match.phase);
 	let prevTurn = -1;
 	$effect(() => {
@@ -579,16 +579,12 @@
 			sound('turn');
 			haptic('tap');
 		}
+		// a short banner for every turn: a full-screen announcement would cover the table while
+		// the others play, and that is when you want to see their creatures come in and attack
 		if (t >= 0 && t !== prevTurn) {
-			if (t === match.me) {
-				// my clock is running: nothing from the turn before may stay over the table
-				announcer.next();
-				turnBanner = { text: 'Sua vez!', mine: true };
-				clearTimeout(turnTimer);
-				turnTimer = setTimeout(() => (turnBanner = null), 1100);
-			} else {
-				announcer.push({ phase: 'play', kicker: `Rodada ${match.round}`, title: `Vez de ${first(match.players[t].id)}`, faces: [match.players[t].id], tone: '#6ad7ff' });
-			}
+			turnBanner = { text: t === match.me ? 'Sua vez!' : `Vez de ${first(match.players[t].id)}`, mine: t === match.me };
+			clearTimeout(turnTimer);
+			turnTimer = setTimeout(() => (turnBanner = null), 1100);
 		}
 		prevTurn = t;
 	});
