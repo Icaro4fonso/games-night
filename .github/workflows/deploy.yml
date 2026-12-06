@@ -40,7 +40,7 @@ jobs:
         env:
           POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
           ACCOUNTS_TOKEN: ${{ secrets.ACCOUNTS_TOKEN }}
-          # Optional: games that use a language model or make images read these; empty turns that off.
+          # Optional: games that call a language model read these; empty turns that off.
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
